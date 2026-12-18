@@ -9,5 +9,9 @@
 	},
 	"compatibility_date": "2026-12-01",
 	"main": "worker/index.ts",
-	"name": "cooking-with-fralle"
+	"name": "cooking-with-fralle",
+	"vars": {
+		"ALLOWED_DOMAINS": "cooking.fralle.net",
+		"GITHUB_CLIENT_ID": "Ov23liN6m2azeXMWULli"
+	}
 }
