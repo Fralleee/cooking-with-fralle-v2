@@ -1,8 +1,14 @@
 // The only server-side code on the site. Cloudflare serves every file in
-// dist/ directly; this Worker runs for "/" alone (see run_worker_first in
-// wrangler.jsonc) and redirects to the visitor's language.
+// dist/ directly; this Worker runs first for "/" (see run_worker_first in
+// wrangler.jsonc) and redirects to the visitor's language. Cloudflare also
+// hands it requests that match no file: those go back to the assets, which
+// answer with the 404 page.
 
-const locales = ["en", "sv"];
+interface Env {
+	ASSETS: { fetch(request: Request): Promise<Response> };
+}
+
+const locales = new Set(["en", "sv"]);
 const defaultLocale = "en";
 
 export function pickLocale(request: Request): string {
@@ -10,7 +16,7 @@ export function pickLocale(request: Request): string {
 	const cookie = /(?:^|;\s*)locale=(\w+)/.exec(
 		request.headers.get("cookie") ?? "",
 	)?.[1];
-	if (cookie && locales.includes(cookie)) return cookie;
+	if (cookie && locales.has(cookie)) return cookie;
 
 	const accepted = (request.headers.get("accept-language") ?? "")
 		.split(",")
@@ -24,14 +30,15 @@ export function pickLocale(request: Request): string {
 		.sort((a, b) => b.quality - a.quality);
 
 	return (
-		accepted.find(({ language }) => locales.includes(language))?.language ??
+		accepted.find(({ language }) => locales.has(language))?.language ??
 		defaultLocale
 	);
 }
 
 export default {
-	fetch(request: Request): Response {
+	fetch(request: Request, env: Env): Response | Promise<Response> {
 		const url = new URL(request.url);
+		if (url.pathname !== "/") return env.ASSETS.fetch(request);
 		url.pathname = `/${pickLocale(request)}/`;
 		return new Response(null, {
 			headers: {

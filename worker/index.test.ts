@@ -41,11 +41,28 @@ test("a chosen language wins over the browser language", () => {
 	);
 });
 
-test("redirects the start page", () => {
-	const response = worker.fetch(request({ "accept-language": "sv" }));
+const env = {
+	ASSETS: {
+		fetch: async () => new Response("not found", { status: 404 }),
+	},
+};
+
+test("redirects the start page", async () => {
+	const response = await worker.fetch(
+		request({ "accept-language": "sv" }),
+		env,
+	);
 	assert.equal(response.status, 302);
 	assert.equal(
 		response.headers.get("location"),
 		"https://cooking.fralle.net/sv/",
 	);
+});
+
+test("leaves other paths to the assets (and their 404 page)", async () => {
+	const response = await worker.fetch(
+		new Request("https://cooking.fralle.net/en/no-such-recipe/"),
+		env,
+	);
+	assert.equal(response.status, 404);
 });
