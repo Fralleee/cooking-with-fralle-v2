@@ -21,6 +21,7 @@
 	},
 	"license": "MIT",
 	"name": "cooking-with-fralle-v2",
+	"packageManager": "bun@1.4.5",
 	"private": true,
 	"repository": "https://github.com/Fralleee/cooking-with-fralle-v2.git",
 	"scripts": {
@@ -28,8 +29,8 @@
 		"dev": "astro dev",
 		"lint": "biome check .",
 		"preview": "astro build && wrangler dev",
-		"test": "node --test \"src/**/*.test.ts\" \"worker/**/*.test.ts\"",
-		"verify": "astro check && biome check . && yarn test"
+		"test": "bun test ./src ./worker",
+		"verify": "astro check && biome check . && bun run test"
 	},
 	"type": "module",
 	"version": "2.0.0"

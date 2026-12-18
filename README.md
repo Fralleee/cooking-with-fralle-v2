@@ -30,16 +30,16 @@ The file name of a recipe is its address: `cinnamon-rolls.yaml` is served at `/e
 
 ## Development
 
-Requires Node 22.23 or later and Yarn.
+Requires [Bun](https://bun.sh/) and Node 22.23 or later (Astro itself runs on Node).
 
 ```sh
-yarn install
-yarn dev        # http://localhost:4321
-yarn verify     # types, lint and unit tests
-yarn preview    # production build served the way Cloudflare serves it
+bun install
+bun run dev        # http://localhost:4321
+bun run verify     # types, lint and unit tests
+bun run preview    # production build served the way Cloudflare serves it
 ```
 
-To try the admin without touching GitHub, run `yarn dev`, open `http://localhost:4321/admin/index.html` in Chrome or Edge and choose "Work with Local Repository". It then edits the files in your clone directly.
+To try the admin without touching GitHub, run `bun run dev`, open `http://localhost:4321/admin/index.html` in Chrome or Edge and choose "Work with Local Repository". It then edits the files in your clone directly.
 
 Where things live:
 
@@ -56,7 +56,7 @@ Where things live:
 The site runs on Cloudflare Workers with static assets ([wrangler.jsonc](wrangler.jsonc)).
 
 1. In the Cloudflare dashboard, create a Worker from this repository (Workers & Pages → Create → Import a repository).
-2. Build command `yarn build`, deploy command `npx wrangler deploy`.
+2. Build command `bun run build`, deploy command `bunx wrangler deploy`. The build uses the Bun version pinned in `packageManager` in [package.json](package.json).
 3. Optional: add the build variables `PUBLIC_POSTHOG_KEY` and `PUBLIC_POSTHOG_HOST` to enable PostHog. Without them no analytics code is shipped.
 4. Add `cooking.fralle.net` as a custom domain on the Worker.
 

@@ -24,7 +24,7 @@
 			"!**/dist",
 			"!**/.astro",
 			"!**/.wrangler",
-			"!**/yarn.lock",
+			"!**/bun.lock",
 			"!**/.claude"
 		]
 	},
