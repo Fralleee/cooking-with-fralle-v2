@@ -1,7 +1,7 @@
 name_en: Pancakes
 name_sv: Pannkakor
 image: images/pancakes.webp
-color: "#E9D4FF"
+color: '#E9D4FF'
 servings: 6
 time: 15
 created: 2025-04-15T06:47:23.581Z
@@ -10,7 +10,7 @@ groups:
       - ingredient: egg
         amount: 4
       - ingredient: flour
-        amount: 2
+        amount: 1.5
         unit: dl
       - ingredient: milk
         amount: 4
