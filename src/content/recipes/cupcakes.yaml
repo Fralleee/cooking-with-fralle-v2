@@ -1,0 +1,48 @@
+name_en: Cupcakes
+name_sv: Muffins
+image: images/cupcake.webp
+color: "#FCCEE8"
+servings: 12
+time: 30
+created: 2025-04-15T06:39:43.093Z
+groups:
+  - items:
+      - ingredient: flour
+        amount: 215
+        unit: g
+      - ingredient: sugar
+        amount: 150
+        unit: g
+      - ingredient: baking-powder
+        amount: 2
+        unit: tsp
+      - ingredient: salt
+        amount: 1
+        unit: tsp
+      - ingredient: milk
+        amount: 180
+        unit: ml
+      - ingredient: butter
+        amount: 70
+        unit: g
+      - ingredient: oil
+        amount: 1
+        unit: dl
+      - ingredient: egg
+        amount: 2
+      - ingredient: lemon-zest
+steps:
+  - en: Preheat the oven to 180°C.
+    sv: Sätt på ugnen på 180 grader.
+  - en: Mix the dry ingredients in a small bowl.
+    sv: Blanda torra ingredienser i en liten skål.
+  - en: Mix the wet ingredients in a larger bowl.
+    sv: Blanda våta ingredienser i en större skål.
+  - en: Pour the dry ingredients into the wet ones and mix with a spatula.
+    sv: Häll i torra till de våta och blanda med slickepott.
+  - en: Pour the batter into the cupcake liners.
+    sv: Häll i smeten i formerna.
+  - en: Bake for 15-20 minutes. Check with a toothpick.
+    sv: Baka i 15-20 minuter. Kolla med tandpetare.
+  - en: Let the cupcakes cool completely before eating.
+    sv: Låt muffinsen svalna helt innan du äter dem.

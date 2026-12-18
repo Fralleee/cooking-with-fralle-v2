@@ -1,0 +1,59 @@
+---
+import { Picture } from "astro:assets";
+import logo from "@/assets/logo.webp";
+import RecipeCard from "@/components/RecipeCard.astro";
+import Layout from "@/layouts/Layout.astro";
+import type { Locale } from "@/lib/amounts";
+import { locales, siteName } from "@/lib/i18n";
+import { getRecipes } from "@/lib/recipes";
+
+export const getStaticPaths = () =>
+	locales.map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const recipes = await getRecipes(locale);
+---
+
+<Layout
+	jsonLd={{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		inLanguage: locale,
+		name: siteName,
+		url: new URL(`/${locale}/`, Astro.site).href,
+	}}
+	locale={locale}
+	path=""
+>
+	<div class="bg-sky-300">
+		<header
+			class="grid w-full place-items-center bg-stripes pt-24 pb-8 sm:min-h-[440px]"
+		>
+			<h1 class="sr-only">{siteName}</h1>
+			<div class="motion-safe:animate-hero rounded-full bg-sky-100">
+				<Picture
+					alt={siteName}
+					class="h-auto w-80"
+					fallbackFormat="webp"
+					formats={["avif"]}
+					pictureAttributes={{ class: "contents" }}
+					priority
+					sizes="320px"
+					src={logo}
+					widths={[320, 480, 640]}
+				/>
+			</div>
+		</header>
+		<main class="bg-stone-100">
+			<ul class="mx-auto flex max-w-5xl flex-wrap justify-center gap-7 py-8">
+				{
+					recipes.map((recipe, index) => (
+						<li>
+							<RecipeCard eager={index < 3} locale={locale} recipe={recipe} />
+						</li>
+					))
+				}
+			</ul>
+		</main>
+	</div>
+</Layout>

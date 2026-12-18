@@ -1,0 +1,83 @@
+name_en: Cinnamon rolls
+name_sv: Kanelbullar
+image: images/bun.webp
+color: "#FFD6A7"
+servings: 12
+time: 140
+created: 2025-04-15T06:31:54.861Z
+groups:
+  - name_en: Pre-dough
+    name_sv: Fördeg
+    items:
+      - ingredient: flour
+        amount: 480
+        unit: g
+      - ingredient: milk
+        amount: 4
+        unit: dl
+      - ingredient: yeast
+        amount: 40
+        unit: g
+  - name_en: Dough
+    name_sv: Deg
+    items:
+      - ingredient: flour
+        amount: 400
+        unit: g
+      - ingredient: egg
+        amount: 1
+      - ingredient: salt
+        amount: 0.5
+        unit: tsp
+      - ingredient: cardamom
+        amount: 1.5
+        unit: tsp
+      - ingredient: sugar
+        amount: 160
+        unit: g
+      - ingredient: butter
+        amount: 220
+        unit: g
+  - name_en: Filling
+    name_sv: Fyllning
+    items:
+      - ingredient: butter
+        amount: 340
+        unit: g
+      - ingredient: sugar
+        amount: 2
+        unit: dl
+      - ingredient: cinnamon
+        amount: 2
+        unit: tbsp
+      - ingredient: cardamom
+        amount: 1
+        unit: tsp
+  - name_en: Syrup
+    name_sv: Sockerlag
+    items:
+      - ingredient: sugar
+        amount: 1
+        unit: dl
+      - ingredient: water
+        amount: 1
+        unit: dl
+steps:
+  - en: With the dough hook on your kitchen assistant, mix the pre-dough at low speed for 4 minutes. Let rise for 20 minutes.
+    sv: Med degkrok på din köksasistent blanda fördegen på låg hastighet i 4min. Låt jäsa 20 min.
+  - en: Then add the rest and mix for 10-15 minutes. Perform the gluten test.
+    sv: Tillsätt sedan resterande och blanda i 10-15min. Gör glutentest.
+  - en: Refrigerate for 30 minutes.
+    sv: Ställ in i kyl  i 30 min.
+  - en: Make the cinnamon butter with an electric whisk, whisk until fluffy.
+    sv: Gör bullsmör med elvisp, vispa till luftig.
+  - en: Roll out the dough, spread on the cinnamon filling, and roll up. (if the dough is too large, divide it into two and roll them out separately)
+    sv: Kavla sen ut, bre på bullsmet och rulla ihop. (om smeten är för stor dela den i två och kavla ut dom i omgångar)
+  - en: Cut the roll with a knife, you should get between 25-30 buns in total.
+    sv: Dela rullen med kniv, totalt ska du få ut mellan 25-30bullar
+  - en: Place the buns you want to bake on parchment paper, cover with a towel, and let rise for 30-50 minutes.
+    sv: Lägg på bakplåtspapper dom du vill grädda, ha på handuk och låt jäsa 30-50min.
+  - en: Brush the risen buns with egg wash and sprinkle with pearl sugar. Bake in the oven at 200°C for 6-10 minutes. Take them out and brush with sugar syrup.
+    sv: Pensla dom jästa bullaran med äggvisp och ha på pärlsocker, grädda i ugnen på 200°c i 6-7 min. Ta ut och pensla på sockerlag.
+  - en: Serve and enjoy the king of the coffee table!
+    sv: Servera sen och njut av fikabordets konung!

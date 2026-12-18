@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Admin UI at /admin/ (Sveltia CMS). It edits the files in src/content and
+# saves every change as a commit, which triggers a new deploy.
+# The fields below must match the schemas in src/content.config.ts.
+
+backend:
+  name: github
+  repo: Fralleee/cooking-with-fralle-v2
+  branch: main
+  # Uncomment once the sign-in Worker is deployed (see README):
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  commit_messages:
+    create: 'content: add {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+site_url: https://cooking.fralle.net
+app_title: Cooking with Fralle
+logo:
+  src: /icons/icon-192x192.png
+
+media_folder: src/content/recipes/images
+public_folder: /images
+
+# Photos are shrunk and converted in the browser before they are committed,
+# so a picture straight from the phone camera is fine.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1024
+        height: 1024
+
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: recipes
+    label: Recipes
+    label_singular: Recipe
+    icon: restaurant
+    folder: src/content/recipes
+    format: yaml
+    extension: yaml
+    identifier_field: name_en
+    # The file name becomes the address: /en/<slug>/ and /sv/<slug>/.
+    slug: "{{name_en}}"
+    summary: "{{name_sv}} / {{name_en}}"
+    thumbnail: image
+    media_folder: images
+    public_folder: images
+    sortable_fields:
+      - { field: created, default_sort: desc }
+      - name_sv
+      - name_en
+    fields:
+      - { name: name_en, label: Name (English) }
+      - { name: name_sv, label: Name (Swedish) }
+      - name: image
+        label: Image
+        widget: image
+        choose_url: false
+        # Raster formats only: they are converted to WebP on upload, and the
+        # site build reads these (src/lib/recipes.ts). SVG would break it.
+        accept: image/avif,image/gif,image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif
+        hint: Looks best with a transparent background, like the other recipes.
+      - name: color
+        label: Background color
+        widget: color
+        default: "#E2E8F0"
+        hint: Light pastel colors work best.
+      - name: servings
+        label: Servings
+        widget: number
+        value_type: int
+        min: 1
+        default: 4
+      - name: time
+        label: Total time
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+        after_input: minutes
+      - name: created
+        widget: hidden
+        default: "{{datetime}}"
+      - name: groups
+        label: Ingredients
+        label_singular: Ingredient group
+        widget: list
+        min: 1
+        summary: "{{name_sv}}"
+        hint: >-
+          One group is enough for most recipes. Use several (each with a name)
+          for recipes with parts, such as dough and filling.
+        fields:
+          - name: name_en
+            label: Group name (English)
+            required: false
+          - name: name_sv
+            label: Group name (Swedish)
+            required: false
+          - name: items
+            label: Ingredients
+            label_singular: Ingredient
+            widget: list
+            min: 1
+            collapsed: true
+            summary: "{{amount}} {{unit}} {{ingredient}}"
+            hint: >-
+              Amounts are for the number of servings above. Leave the amount
+              empty for "to taste" and the unit empty for a count (2 eggs).
+            fields:
+              - name: ingredient
+                label: Ingredient
+                widget: relation
+                collection: ingredients
+                value_field: "{{slug}}"
+                display_fields: ["{{sv}} / {{en}}"]
+                search_fields: [sv, en]
+              - name: amount
+                label: Amount
+                widget: number
+                value_type: float
+                min: 0
+                step: 0.25
+                required: false
+              - name: unit
+                label: Unit
+                widget: select
+                required: false
+                options:
+                  - { label: g, value: g }
+                  - { label: kg, value: kg }
+                  - { label: ml (krm), value: ml }
+                  - { label: tsk (tsp), value: tsp }
+                  - { label: msk (tbsp), value: tbsp }
+                  - { label: dl, value: dl }
+                  - { label: l, value: l }
+                  - { label: cl (drinks), value: cl }
+      - name: steps
+        label: Instructions
+        label_singular: Step
+        widget: list
+        min: 1
+        collapsed: true
+        summary: "{{sv}}"
+        fields:
+          - { name: en, label: English, widget: text }
+          - { name: sv, label: Swedish, widget: text }
+
+  - name: ingredients
+    label: Ingredients
+    label_singular: Ingredient
+    icon: grocery
+    description: >-
+      Every ingredient is written once, in both languages, and then picked in
+      the recipes.
+    folder: src/content/ingredients
+    format: yaml
+    extension: yaml
+    identifier_field: en
+    slug: "{{en}}"
+    summary: "{{sv}} / {{en}}"
+    sortable_fields: [sv, en]
+    fields:
+      - { name: en, label: English }
+      - { name: sv, label: Swedish }
+      - name: en_plural
+        label: English plural
+        required: false
+        hint: Only for things you count, e.g. Egg → Eggs.
+      - name: sv_plural
+        label: Swedish plural
+        required: false
+        hint: Only for things you count, e.g. Äpple → Äpplen.

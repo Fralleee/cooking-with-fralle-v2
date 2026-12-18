@@ -1,0 +1,28 @@
+---
+// In production the Worker (worker/index.ts) answers "/" with a redirect
+// before this file is ever served. This is the fallback for hosts without it
+// (astro dev, a plain static file server).
+import { defaultLocale, locales, siteName } from "@/lib/i18n";
+
+const fallback = `/${defaultLocale}/`;
+---
+
+<!doctype html>
+<html lang={defaultLocale}>
+	<head>
+		<meta charset="utf-8" />
+		<title>{siteName}</title>
+		<meta name="robots" content="noindex" />
+		<link rel="canonical" href={new URL(fallback, Astro.site).href} />
+		<script is:inline define:vars={{ fallback, locales }}>
+			const preferred = navigator.languages
+				.map((language) => language.split("-")[0])
+				.find((language) => locales.includes(language));
+			location.replace(preferred ? `/${preferred}/` : fallback);
+		</script>
+		<noscript><meta http-equiv="refresh" content={`0;url=${fallback}`} /></noscript>
+	</head>
+	<body>
+		<a href={fallback}>{siteName}</a>
+	</body>
+</html>

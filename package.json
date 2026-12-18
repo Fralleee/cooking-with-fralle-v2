@@ -4,57 +4,34 @@
 		"name": "Roland Chelwing"
 	},
 	"dependencies": {
-		"@number-flow/react": "^0.5.8",
-		"@payloadcms/db-mongodb": "3.75.0",
-		"@payloadcms/next": "3.75.0",
-		"@payloadcms/richtext-lexical": "3.75.0",
-		"@payloadcms/storage-vercel-blob": "3.75.0",
-		"@radix-ui/react-slot": "^1.1.2",
-		"fraction.js": "^5.2.1",
-		"graphql": "^16.10.0",
-		"lucide-react": "^0.488.0",
-		"next": "^16.1.6",
-		"payload": "3.75.0",
-		"posthog-js": "^1.249.4",
-		"react": "^19.0.0",
-		"react-dom": "^19.0.0"
+		"astro": "^7.5.2",
+		"posthog-js": "^1.467.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.0.0",
-		"@ls-lint/ls-lint": "2.3.0",
-		"@tailwindcss/postcss": "^4.0.15",
-		"@types/node": "^22.13.11",
-		"@types/react": "^19.0.12",
-		"@types/react-dom": "^19.0.4",
-		"@types/webpack-env": "^1.18.8",
-		"class-variance-authority": "^0.7.1",
-		"clsx": "^2.1.1",
-		"cross-env": "^7.0.3",
-		"knip": "^5.46.0",
-		"postcss": "^8.5.3",
-		"tailwind-merge": "^3.0.2",
-		"tailwindcss": "^4.0.15",
-		"tailwindcss-animate": "^1.0.7",
-		"typescript": "^5.8.2"
+		"@astrojs/check": "^0.9.12",
+		"@biomejs/biome": "^2.6.11",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^24.0.0",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.0",
+		"wrangler": "^4.176.0"
 	},
 	"engines": {
-		"node": ">=20"
+		"node": ">=22.23.4"
 	},
 	"license": "MIT",
-	"main": "index.js",
 	"name": "cooking-with-fralle-v2",
+	"packageManager": "bun@1.4.5",
 	"private": true,
 	"repository": "https://github.com/Fralleee/cooking-with-fralle-v2.git",
 	"scripts": {
-		"build": "next build",
-		"dev": "next dev",
-		"generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
-		"generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-		"knip": "knip",
-		"lint": "biome lint . && ls-lint && knip",
-		"start": "next start",
-		"types": "payload generate:types"
+		"build": "astro build",
+		"dev": "astro dev",
+		"lint": "biome check .",
+		"preview": "astro build && wrangler dev",
+		"test": "bun test ./src ./worker",
+		"verify": "astro check && biome check . && bun run test"
 	},
 	"type": "module",
-	"version": "0.1.0"
+	"version": "2.0.0"
 }

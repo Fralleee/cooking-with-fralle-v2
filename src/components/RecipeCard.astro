@@ -1,0 +1,39 @@
+---
+import { Picture } from "astro:assets";
+import type { Locale } from "@/lib/amounts";
+import { imageWidths, type Recipe } from "@/lib/recipes";
+
+interface Props {
+	/** Load the image right away (cards that are visible without scrolling). */
+	eager: boolean;
+	locale: Locale;
+	recipe: Recipe;
+}
+
+const { eager, locale, recipe } = Astro.props;
+---
+
+<a
+	class="group relative grid h-64 w-64 place-items-center rounded-3xl p-8 transition-all duration-200 ease-out-back-large focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-600 focus-visible:ring-offset-2 active:scale-95! sm:hover:rotate-3 sm:hover:scale-105 sm:hover:shadow-plain sm:active:rotate-3 sm:active:shadow-plain"
+	href={`/${locale}/${recipe.slug}/`}
+	style={`background-color:${recipe.color}`}
+>
+	<Picture
+		alt=""
+		class="-mt-6 h-auto w-full transition-all duration-200 ease-out-back-large group-hover:scale-100 group-hover:opacity-100 group-active:scale-100 group-active:opacity-100 md:scale-90 md:opacity-70"
+		draggable="false"
+		fallbackFormat="webp"
+		formats={["avif"]}
+		loading={eager ? "eager" : "lazy"}
+		pictureAttributes={{ class: "contents" }}
+		sizes="192px"
+		src={recipe.image}
+		style={`view-transition-name:recipe-${recipe.slug}`}
+		widths={imageWidths(recipe.image, 192)}
+	/>
+	<h2
+		class="absolute bottom-3 text-center text-3xl text-outline-[1.25px] text-outline-stone text-stone-100 drop-shadow-md"
+	>
+		{recipe.name}
+	</h2>
+</a>

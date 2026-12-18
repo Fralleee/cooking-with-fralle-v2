@@ -1,0 +1,48 @@
+---
+import type { Locale } from "@/lib/amounts";
+import { locales, ui } from "@/lib/i18n";
+import Flag from "./Flag.astro";
+
+interface Props {
+	locale: Locale;
+	/** Path of this page below the locale, e.g. "cinnamon-rolls/". */
+	path: string;
+}
+
+const { locale, path } = Astro.props;
+---
+
+<nav class="absolute top-4 z-20 flex w-full items-center justify-center">
+	<button
+		aria-label={ui[locale].changeLanguage}
+		class="button motion-safe:animate-pop"
+		popovertarget="locale-menu"
+		type="button"
+	>
+		<Flag locale={locale} />
+	</button>
+	<div id="locale-menu" popover>
+		{
+			locales.map((target) => (
+				<a
+					aria-current={target === locale ? "page" : undefined}
+					aria-label={ui[target].language}
+					class="button motion-safe:animate-pop"
+					href={`/${target}/${path}`}
+					hreflang={target}
+				>
+					<Flag locale={target} />
+				</a>
+			))
+		}
+	</div>
+</nav>
+
+<script is:inline>
+	// Remember the choice so "/" sends you to the same language next time.
+	document.getElementById("locale-menu").addEventListener("click", (event) => {
+		const link = event.target.closest("a");
+		if (link)
+			document.cookie = `locale=${link.hreflang};path=/;max-age=31536000;samesite=lax`;
+	});
+</script>

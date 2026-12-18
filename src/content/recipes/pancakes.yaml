@@ -1,0 +1,37 @@
+name_en: Pancakes
+name_sv: Pannkakor
+image: images/pancakes.webp
+color: "#E9D4FF"
+servings: 6
+time: 15
+created: 2025-04-15T06:47:23.581Z
+groups:
+  - items:
+      - ingredient: egg
+        amount: 4
+      - ingredient: flour
+        amount: 2
+        unit: dl
+      - ingredient: milk
+        amount: 4
+        unit: dl
+      - ingredient: butter
+        amount: 2
+        unit: tbsp
+      - ingredient: sugar
+        amount: 2
+        unit: tbsp
+      - ingredient: salt
+        amount: 4
+        unit: ml
+steps:
+  - en: Mix the dry ingredients.
+    sv: Mixa de torra ingredienserna
+  - en: Add the melted butter.
+    sv: Lägg in det smälta smöret
+  - en: Add the eggs.
+    sv: Lägg till äggen
+  - en: Slowly whisk in the milk to prevent lumps.
+    sv: Rör i mjölken försiktigt för att förhindra klumpar
+  - en: Fry them!
+    sv: Stek dem baby!

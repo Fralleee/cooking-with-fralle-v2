@@ -1,0 +1,22 @@
+{
+	"background_color": "#55c4c7",
+	"description": "Cooking with Fralle",
+	"display": "standalone",
+	"icons": [
+		{
+			"sizes": "192x192",
+			"src": "/icons/icon-192x192.png",
+			"type": "image/png"
+		},
+		{
+			"sizes": "512x512",
+			"src": "/icons/icon-512x512.png",
+			"type": "image/png"
+		}
+	],
+	"name": "Cooking with Fralle",
+	"scope": "/",
+	"short_name": "Cooking with Fralle",
+	"start_url": "/",
+	"theme_color": "#55c4c7"
+}
