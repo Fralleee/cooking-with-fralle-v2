@@ -8,8 +8,8 @@ backend:
   name: github
   repo: Fralleee/cooking-with-fralle-v2
   branch: main
-  # Uncomment once the sign-in Worker is deployed (see README):
-  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  # The "Sign In with GitHub" button goes through this Worker (see README).
+  base_url: https://sveltia-cms-auth.roland-chelwing.workers.dev
   commit_messages:
     create: 'content: add {{collection}} "{{slug}}"'
     update: 'content: update {{collection}} "{{slug}}"'

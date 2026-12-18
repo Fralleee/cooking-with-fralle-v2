@@ -65,6 +65,6 @@ The site runs on Cloudflare Workers with static assets ([wrangler.jsonc](wrangle
 The admin needs permission to commit to this repository. There are two ways to give it that:
 
 - **Access token (no setup).** On the sign-in screen choose "Sign In with Token" and paste a GitHub [fine-grained token](https://github.com/settings/personal-access-tokens/new) that has access to this repository only, with _Contents: Read and write_. The token is stored in that browser.
-- **"Sign In with GitHub" button.** Deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) to Cloudflare, follow its README to register the GitHub app, and put the Worker URL in `backend.base_url` in [public/admin/config.yml](public/admin/config.yml).
+- **"Sign In with GitHub" button.** Goes through the [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) Worker set in `backend.base_url` in [public/admin/config.yml](public/admin/config.yml). It uses a GitHub OAuth App whose callback URL is that Worker's `/callback`, with `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (as a secret) and `ALLOWED_DOMAINS` set on the Worker.
 
 Only GitHub accounts with write access to the repository can sign in either way.
