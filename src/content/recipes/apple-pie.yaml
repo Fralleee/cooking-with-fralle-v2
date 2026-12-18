@@ -1,0 +1,68 @@
+name_en: Apple pie
+name_sv: Äppelpaj
+image: images/pie.webp
+color: "#FFB86A"
+servings: 8
+time: 50
+created: 2025-04-15T06:05:23.215Z
+groups:
+  - name_en: Filling
+    name_sv: Fyllning
+    items:
+      - ingredient: apple
+        amount: 5
+      - ingredient: sugar
+        amount: 5
+        unit: tbsp
+      - ingredient: brown-sugar
+        amount: 2
+        unit: tbsp
+      - ingredient: cinnamon
+        amount: 1
+        unit: tbsp
+      - ingredient: cardamom
+        amount: 2
+        unit: tsp
+      - ingredient: potato-starch
+        amount: 4
+        unit: tbsp
+  - name_en: Dough
+    name_sv: Deg
+    items:
+      - ingredient: butter
+        amount: 175
+        unit: g
+      - ingredient: sugar
+        amount: 2
+        unit: dl
+      - ingredient: oats
+        amount: 3
+        unit: dl
+      - ingredient: flour
+        amount: 1.5
+        unit: dl
+      - ingredient: baking-powder
+        amount: 1
+        unit: tsp
+      - ingredient: vanilla-sugar
+        amount: 2
+        unit: tsp
+      - ingredient: syrup
+        amount: 0.5
+        unit: dl
+      - ingredient: salt
+        amount: 0.5
+        unit: tsp
+steps:
+  - en: Preheat the oven to 175°C.
+    sv: Sätt ugnen på 175 grader.
+  - en: Mix all the filling ingredients in a bowl and spread them out in the pie dish.
+    sv: Blanda ihop alla ingredienserna till fyllningen i en bunke och sprid ut i pajformen.
+  - en: In another bowl, mix the sugar, salt, oats, flour, baking powder, and vanilla sugar.
+    sv: I en annan bunke blandar du ihop strösocker, salt, havregryn, vetemjöl, bakpulver och vaniljsocker.
+  - en: Melt the butter in a saucepan and pour it into the bowl along with the syrup.
+    sv: Smält smöret i en kastrull och häll sedan ner det i bunken tillsammans med sirap.
+  - en: Stir into a smooth batter and dollop it onto the apple filling. Carefully spread it into an even layer over the apples.
+    sv: Rör ihop till en jämn smet och klicka ut den på äppelfyllningen. Bre försiktigt ut i ett jämnt lager över äpplena.
+  - en: Bake the pie in the middle of the oven for about 30-40 minutes until golden brown and no longer glossy.
+    sv: Grädda pajen i mitten av ugnen i ca 30-40 minuter eller tills den fått en fin gyllenbrun färg och inte längre är glansig.

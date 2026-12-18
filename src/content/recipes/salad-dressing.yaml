@@ -1,0 +1,29 @@
+name_en: Salad dressing
+name_sv: Salladsdressing
+image: images/saladdressing.webp
+color: "#A4F4CF"
+servings: 2
+time: 5
+created: 2025-04-15T06:49:46.939Z
+groups:
+  - items:
+      - ingredient: oil
+        amount: 1
+        unit: tbsp
+      - ingredient: mayonnaise
+        amount: 1
+        unit: tbsp
+      - ingredient: dijon-mustard
+        amount: 2
+        unit: tbsp
+      - ingredient: vinegar
+        amount: 2
+        unit: tbsp
+      - ingredient: knorr-greek-dressing
+        amount: 1
+      - ingredient: black-pepper
+steps:
+  - en: Mix all ingredients and stir well.
+    sv: Blanda ihop alla ingredienser och rör om väl.
+  - en: Refrigerate for 30-60 minutes.
+    sv: Låta stå i kylskåp 30-60 minuter.

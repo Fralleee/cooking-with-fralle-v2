@@ -1,0 +1,33 @@
+name_en: Dijon Travolta
+name_sv: Dijon Travolta
+image: images/cocktail.webp
+color: "#FFF085"
+servings: 2
+time: 5
+created: 2025-04-12T17:53:45.764Z
+groups:
+  - items:
+      - ingredient: tequila
+        amount: 16
+        unit: cl
+      - ingredient: cointreau
+        amount: 8
+        unit: cl
+      - ingredient: agave-syrup
+        amount: 4
+        unit: cl
+      - ingredient: tonic
+        amount: 40
+        unit: cl
+      - ingredient: lemon
+        amount: 2
+      - ingredient: ice
+steps:
+  - en: Mix all the ingredients except tonic and ice in a shaker.
+    sv: Blanda alla ingredienser utom tonic och is i en shaker.
+  - en: Shake well with a large ice cube.
+    sv: Skaka väl ihop med en stor isbit.
+  - en: Fill the glass with ice and pour in the mixture.
+    sv: Fyll drinkglas med is och häll i blandningen.
+  - en: Top with tonic.
+    sv: Toppa med tonic.

@@ -1,0 +1,38 @@
+name_en: Berlin sauce
+name_sv: Berlinsås
+image: images/sauce.webp
+color: "#BEDBFF"
+servings: 2
+time: 5
+created: 2025-04-15T06:08:13.895Z
+groups:
+  - items:
+      - ingredient: mayonnaise
+        amount: 1
+        unit: dl
+      - ingredient: sweet-chili-sauce
+        amount: 2
+        unit: tsp
+      - ingredient: oyster-sauce
+        amount: 1
+        unit: tbsp
+      - ingredient: paprika
+        amount: 1
+        unit: tsp
+      - ingredient: turmeric
+        amount: 1
+        unit: tsp
+      - ingredient: dill
+        amount: 0.5
+        unit: tsp
+      - ingredient: white-pepper
+        amount: 0.5
+        unit: tsp
+      - ingredient: black-pepper
+        amount: 0.5
+        unit: tsp
+steps:
+  - en: Mix all ingredients and stir well.
+    sv: Blanda ihop alla ingredienser och rör om väl.
+  - en: Refrigerate for 30-60 minutes.
+    sv: Förvara i kylskåp 30-60 minuter.

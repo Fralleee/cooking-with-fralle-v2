@@ -1,0 +1,46 @@
+name_en: Almond Brittle
+name_sv: Krokant
+image: images/brittle.webp
+color: "#FEE685"
+servings: 4
+time: 15
+created: 2025-04-12T14:43:36.028Z
+groups:
+  - items:
+      - ingredient: sweet-almonds
+        amount: 100
+        unit: g
+      - ingredient: butter
+        amount: 100
+        unit: g
+      - ingredient: sugar
+        amount: 1
+        unit: dl
+      - ingredient: flour
+        amount: 2
+        unit: tbsp
+      - ingredient: milk
+        amount: 2
+        unit: tbsp
+      - ingredient: syrup
+        amount: 2
+        unit: tbsp
+      - ingredient: vanilla-sugar
+        amount: 1
+        unit: tbsp
+      - ingredient: salt
+        amount: 0.5
+        unit: tsp
+steps:
+  - en: Preheat the oven to 175°C.
+    sv: Sätt på ugnen på 175 grader.
+  - en: Finely chop the sweet almonds.
+    sv: Finhacka sötmandeln.
+  - en: Mix butter, sugar, flour, milk, and syrup in a saucepan. Melt and heat until the first bubbles appear. Remove from the heat and add the almonds.
+    sv: Blanda smör, socker, mjöl, mjölk och sirap i en kastrull. Smält ihop och värm tills första bubblorna dyker upp. Dra av från plattan och tillsätt mandeln.
+  - en: Line a baking sheet with parchment paper. Spread about 1 dl of the mixture on the sheet.
+    sv: Klä en plåt med bakplåtspapper. Sprid över ca 1 dl smet på plåten.
+  - en: Bake in the middle of the oven for about 5 minutes.
+    sv: Grädda mitt i ugnen i ca 5 minuter.
+  - en: Let cool/harden and then remove.
+    sv: Låt svalna/stelna och ta av.

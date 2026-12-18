@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets";
+import notFound from "@/assets/notfound.webp";
+import Layout from "@/layouts/Layout.astro";
+import { defaultLocale, ui } from "@/lib/i18n";
+---
+
+<Layout locale={defaultLocale} title="Muffin to see here!">
+	<main
+		class="flex h-screen flex-col items-center gap-8 bg-stripes py-14 text-center lg:py-24"
+	>
+		<h1
+			class="motion-safe:animate-title text-6xl text-outline-[2px] text-outline-shade text-transparent md:text-7xl lg:text-8xl"
+		>
+			Muffin to see here!
+		</h1>
+		<Picture
+			alt=""
+			class="h-auto w-96 max-w-full"
+			fallbackFormat="webp"
+			formats={["avif"]}
+			pictureAttributes={{ class: "contents" }}
+			priority
+			sizes="384px"
+			src={notFound}
+			widths={[384]}
+		/>
+		<a class="px-4 py-2 text-stone-700 text-xl underline-offset-4 hover:underline" href="/">
+			← {ui[defaultLocale].back}
+		</a>
+	</main>
+</Layout>

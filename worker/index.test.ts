@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import worker, { pickLocale } from "./index.ts";
+
+const request = (headers: Record<string, string>) =>
+	new Request("https://cooking.fralle.net/", { headers });
+
+test("follows the browser language", () => {
+	assert.equal(
+		pickLocale(request({ "accept-language": "sv-SE,sv;q=0.9" })),
+		"sv",
+	);
+	assert.equal(
+		pickLocale(request({ "accept-language": "en-GB,en;q=0.9" })),
+		"en",
+	);
+	assert.equal(
+		pickLocale(request({ "accept-language": "de;q=0.9,sv;q=0.8,en;q=0.7" })),
+		"sv",
+	);
+	assert.equal(
+		pickLocale(request({ "accept-language": "en;q=0.5,sv;q=0.8" })),
+		"sv",
+	);
+});
+
+test("falls back to English", () => {
+	assert.equal(pickLocale(request({})), "en");
+	assert.equal(
+		pickLocale(request({ "accept-language": "de-DE,fr;q=0.8" })),
+		"en",
+	);
+});
+
+test("a chosen language wins over the browser language", () => {
+	const headers = { "accept-language": "sv-SE", cookie: "a=b; locale=en" };
+	assert.equal(pickLocale(request(headers)), "en");
+	assert.equal(
+		pickLocale(request({ "accept-language": "sv", cookie: "locale=xx" })),
+		"sv",
+	);
+});
+
+test("redirects the start page", () => {
+	const response = worker.fetch(request({ "accept-language": "sv" }));
+	assert.equal(response.status, 302);
+	assert.equal(
+		response.headers.get("location"),
+		"https://cooking.fralle.net/sv/",
+	);
+});

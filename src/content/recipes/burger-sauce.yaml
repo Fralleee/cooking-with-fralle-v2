@@ -1,0 +1,42 @@
+name_en: Burger sauce
+name_sv: Burgarsås
+image: images/sauce2.webp
+color: "#96F7E4"
+servings: 8
+time: 40
+created: 2025-04-15T06:18:03.202Z
+groups:
+  - items:
+      - ingredient: onion
+        amount: 2
+      - ingredient: pickle
+        amount: 2
+      - ingredient: butter
+        amount: 2
+        unit: tbsp
+      - ingredient: mayonnaise
+        amount: 1.75
+        unit: dl
+      - ingredient: ketchup
+        amount: 1.25
+        unit: dl
+      - ingredient: chives
+        amount: 1
+        unit: tbsp
+      - ingredient: worcestershire-sauce
+        amount: 2
+        unit: tbsp
+      - ingredient: salt
+      - ingredient: sugar
+      - ingredient: black-pepper
+steps:
+  - en: Chop the onion and start frying the butter over medium heat.
+    sv: Hacka löken och börjar steka smöret på medelvärme.
+  - en: Add the onion to the pan when the butter starts to bubble along with some sugar and salt.
+    sv: Släng in löken i stekpannan när smöret börjat bubbla ihop med lite socker och salt.
+  - en: Fry over medium heat for about 30 minutes until fully caramelized.
+    sv: Stek på medelvärme i ca 30 minuter tills fullständigt karamelliserade
+  - en: In a bowl, mix mayonnaise, ketchup, chives, Worcestershire sauce with salt and pepper.
+    sv: I en skål, blanda ihop majonnäs, ketchup, gräslök, worcestershiresås med salt och peppar.
+  - en: Finely chop the pickles and add them to the bowl along with the onion.
+    sv: Finhacka saltgurkan och lägg i skålen ihop med löken.

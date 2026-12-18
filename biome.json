@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"assist": {
 		"actions": {
 			"source": {
@@ -11,13 +11,21 @@
 		},
 		"enabled": true
 	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
 	"files": {
 		"ignoreUnknown": false,
 		"includes": [
 			"**",
-			"!**/node_modules/**",
-			"!**/.next/**",
-			"!**/payload-types.ts"
+			"!**/node_modules",
+			"!**/dist",
+			"!**/.astro",
+			"!**/.wrangler",
+			"!**/yarn.lock",
+			"!**/.claude"
 		]
 	},
 	"formatter": {
@@ -35,24 +43,37 @@
 				"noUnusedImports": {
 					"fix": "safe",
 					"level": "error"
-				}
-			},
-			"nursery": {
-				"useSortedClasses": {
-					"fix": "safe",
-					"level": "error",
-					"options": {}
 				},
 				"useUniqueElementIds": {
 					"level": "off"
 				}
 			},
-			"recommended": true,
+			"nursery": {
+				"useTailwindSortedClasses": {
+					"fix": "safe",
+					"level": "error",
+					"options": {}
+				}
+			},
+			"preset": "recommended",
 			"suspicious": {
 				"noArrayIndexKey": "off"
 			}
 		}
 	},
+	"overrides": [
+		{
+			"includes": ["**/*.astro"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noUnusedImports": "off",
+						"noUnusedVariables": "off"
+					}
+				}
+			}
+		}
+	],
 	"vcs": {
 		"clientKind": "git",
 		"enabled": false,

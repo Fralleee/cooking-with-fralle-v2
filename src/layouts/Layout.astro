@@ -1,0 +1,97 @@
+---
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+import { PUBLIC_POSTHOG_HOST, PUBLIC_POSTHOG_KEY } from "astro:env/client";
+import Analytics from "@/components/Analytics.astro";
+import LocaleSelector from "@/components/LocaleSelector.astro";
+import type { Locale } from "@/lib/amounts";
+import { defaultLocale, locales, siteName, ui } from "@/lib/i18n";
+
+interface Props {
+	/** Structured data for search engines. */
+	jsonLd?: Record<string, unknown>;
+	locale: Locale;
+	/**
+	 * Path of this page below the locale ("" for the start page). Leave out for
+	 * pages that only exist once, such as the 404 page.
+	 */
+	path?: string;
+	title?: string;
+}
+
+const { jsonLd, locale, path, title } = Astro.props;
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
+const url = (target: Locale) => new URL(`/${target}/${path}`, Astro.site).href;
+const analytics = Boolean(PUBLIC_POSTHOG_KEY && PUBLIC_POSTHOG_HOST);
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={ui[locale].description} />
+		<meta name="theme-color" content="#55c4c7" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		{
+			path === undefined ? (
+				<meta name="robots" content="noindex" />
+			) : (
+				<>
+					<link rel="canonical" href={url(locale)} />
+					{locales.map((target) => (
+						<link rel="alternate" hreflang={target} href={url(target)} />
+					))}
+					<link rel="alternate" hreflang="x-default" href={url(defaultLocale)} />
+					<meta property="og:url" content={url(locale)} />
+				</>
+			)
+		}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={ui[locale].description} />
+		<meta property="og:image" content={new URL("/og.jpg", Astro.site).href} />
+		<meta property="og:image:width" content="1280" />
+		<meta property="og:image:height" content="720" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<Font cssVariable="--font-roboto" preload />
+		<Font cssVariable="--font-oleo" preload />
+		{/* Chromium fetches the other pages up front, so navigation is instant. */}
+		<script
+			is:inline
+			type="speculationrules"
+			set:html={JSON.stringify({
+				prefetch: [
+					{
+						eagerness: "immediate",
+						where: {
+							and: [{ href_matches: "/*" }, { not: { href_matches: "/admin/*" } }],
+						},
+					},
+				],
+			})}
+		/>
+		{
+			jsonLd && (
+				<script
+					is:inline
+					type="application/ld+json"
+					set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}
+				/>
+			)
+		}
+	</head>
+	<body class="relative flex flex-col bg-stone-100 font-sans text-slate-950">
+		{/* Vignette on larger screens. */}
+		<div
+			class="pointer-events-none fixed inset-0 z-50 hidden bg-radial from-50% from-transparent to-neutral-950/30 md:block"
+		>
+		</div>
+		{path !== undefined && <LocaleSelector locale={locale} path={path} />}
+		<slot />
+		{analytics && <Analytics />}
+	</body>
+</html>

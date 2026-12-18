@@ -1,0 +1,45 @@
+name_en: Mudcake
+name_sv: Kladdkaka
+image: images/mudcake.webp
+color: "#FFB86A"
+servings: 8
+time: 40
+created: 2025-04-15T06:43:07.916Z
+groups:
+  - items:
+      - ingredient: butter
+        amount: 200
+        unit: g
+      - ingredient: dark-chocolate
+        amount: 100
+        unit: g
+      - ingredient: sugar
+        amount: 4.5
+        unit: dl
+      - ingredient: flour
+        amount: 2
+        unit: dl
+      - ingredient: egg
+        amount: 4
+      - ingredient: vanilla-sugar
+        amount: 2
+        unit: tsp
+      - ingredient: baking-powder
+        amount: 1.5
+        unit: tsp
+      - ingredient: salt
+        amount: 2
+        unit: ml
+steps:
+  - en: Preheat the oven to 175°C.
+    sv: Sätt på ugnen på 175 grader.
+  - en: Melt butter and chocolate while stirring in a saucepan.
+    sv: Smält smör och choklad under omrörning i en kastrull.
+  - en: Add the remaining ingredients for the cake and stir into a smooth batter.
+    sv: Tillsätt övriga ingredienser till kakan och rör till en jämn smet.
+  - en: Grease and flour a springform pan.
+    sv: Smörj och bröa en form med löstagbar kant.
+  - en: Pour the batter into the pan and bake in the middle of the oven for about 25 minutes.
+    sv: Häll smeten i formen och grädda i mitten av ugnen ca 25 min.
+  - en: Let cool completely before indulging.
+    sv: Låt svalna helt innan du frossar.

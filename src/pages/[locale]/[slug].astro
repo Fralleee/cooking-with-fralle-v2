@@ -1,0 +1,248 @@
+---
+import { getImage, Picture } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import { formatAmount, type Locale } from "@/lib/amounts";
+import { formatDuration, locales, ui } from "@/lib/i18n";
+import { getRecipes, imageWidths, type Recipe } from "@/lib/recipes";
+
+export const getStaticPaths = async () =>
+	(
+		await Promise.all(
+			locales.map(async (locale) =>
+				(
+					await getRecipes(locale)
+				).map((recipe) => ({
+					params: { locale, slug: recipe.slug },
+					props: { recipe },
+				})),
+			),
+		)
+	).flat();
+
+interface Props {
+	recipe: Recipe;
+}
+
+const locale = Astro.params.locale as Locale;
+const { recipe } = Astro.props;
+const t = ui[locale];
+
+const amount = (item: Recipe["groups"][number]["items"][number]) =>
+	item.base && item.kind ? formatAmount(item.base, item.kind, locale) : "";
+const label = (item: Recipe["groups"][number]["items"][number]) =>
+	item.kind === "count" && item.plural && item.base && item.base > 1
+		? item.plural
+		: item.label;
+
+// Servings go up and down in twos, like the recipes are written.
+const step = recipe.servings % 2 ? 1 : 2;
+
+const shareImage = await getImage({ format: "webp", src: recipe.image });
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Recipe",
+	author: { "@type": "Person", name: "Fralle" },
+	image: new URL(shareImage.src, Astro.site).href,
+	inLanguage: locale,
+	name: recipe.name,
+	recipeIngredient: recipe.groups.flatMap((group) =>
+		group.items.map((item) => `${amount(item)} ${label(item)}`.trim()),
+	),
+	recipeInstructions: recipe.steps.map((text) => ({
+		"@type": "HowToStep",
+		text,
+	})),
+	recipeYield: `${recipe.servings} ${t.servings}`,
+	...(recipe.time ? { totalTime: `PT${recipe.time}M` } : {}),
+};
+---
+
+<Layout
+	jsonLd={jsonLd}
+	locale={locale}
+	path={`${recipe.slug}/`}
+	title={recipe.name}
+>
+	<div class="flex-auto" style={`background-color:${recipe.color}`}>
+		<div class="flex min-h-screen flex-col bg-stripes">
+			<header class="w-full pt-20 pb-4 text-center font-bold capitalize">
+				<h1
+					class="inline-block motion-safe:animate-title bg-(length:--title-size) bg-clip-text bg-linear-to-r bg-no-repeat from-rose-500 to-fuchsia-500 px-12 py-4 text-5xl text-outline-[2px] text-outline-shade text-transparent [--title-size:150%] md:text-6xl lg:text-8xl"
+				>
+					{recipe.name}
+				</h1>
+			</header>
+			<main
+				class="mx-auto flex w-full max-w-2xl flex-auto flex-col rounded-t-3xl bg-stone-100 px-2 py-6 pb-12 text-stone-700 sm:px-8"
+			>
+				<section
+					class="flex flex-col items-center gap-2 pb-2 md:flex-row md:justify-between"
+				>
+					<a
+						class="inline-flex h-10 items-center px-4 py-2 text-xl underline-offset-4 hover:underline md:self-start"
+						href={`/${locale}/`}
+					>
+						← {t.back}
+					</a>
+					{
+						recipe.time && (
+							<div class="flex gap-2 text-lg">
+								<svg
+									aria-hidden="true"
+									class="size-6"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									viewBox="0 0 24 24"
+								>
+									<path d="M10 2h4M12 14l3-3" />
+									<circle cx="12" cy="14" r="8" />
+								</svg>
+								<span>{formatDuration(recipe.time, locale)}</span>
+							</div>
+						)
+					}
+				</section>
+				<div
+					class="flex flex-col-reverse items-center md:flex-row md:items-start md:justify-between"
+				>
+					<section
+						class="flex flex-col"
+						data-recipe
+						data-servings={recipe.servings}
+						data-step={step}
+					>
+						<div class="my-2 flex w-[300px] items-center justify-between">
+							<button
+								aria-label={t.servingsLess}
+								class="button border-stone-300 bg-stone-50 transition-all ease-out hover:scale-110 hover:border-sky-600 active:scale-90"
+								data-change="-1"
+								disabled={recipe.servings <= step}
+								type="button"
+							>
+								<svg
+									aria-hidden="true"
+									class="size-6"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-width="2"
+									viewBox="0 0 24 24"
+								>
+									<path d="M5 12h14" />
+								</svg>
+							</button>
+							<p class="flex flex-col items-center pt-6">
+								<output class="font-header text-3xl">{recipe.servings}</output>
+								<em>{t.servings}</em>
+							</p>
+							<button
+								aria-label={t.servingsMore}
+								class="button border-stone-300 bg-stone-50 transition-all ease-out hover:scale-110 hover:border-sky-600 active:scale-90"
+								data-change="1"
+								type="button"
+							>
+								<svg
+									aria-hidden="true"
+									class="size-6"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-width="2"
+									viewBox="0 0 24 24"
+								>
+									<path d="M5 12h14M12 5v14" />
+								</svg>
+							</button>
+						</div>
+						{
+							recipe.groups.map((group) => {
+								const title = recipe.groups.length > 1 && group.name;
+								return (
+									<>
+										{title && <h2 class="mt-8 text-4xl capitalize">{title}</h2>}
+										<ul class:list={["pl-8 text-xl", title ? "mt-4" : "mt-8"]}>
+											{group.items.map((item) => (
+												<li
+													class="flex items-center gap-2"
+													data-base={item.base}
+													data-kind={item.kind}
+													data-label={item.plural && item.label}
+													data-plural={item.plural}
+												>
+													<span class="size-3 shrink-0 rounded-full bg-rose-500" />
+													{item.base && <strong>{amount(item)}</strong>}
+													<span>{label(item)}</span>
+												</li>
+											))}
+										</ul>
+									</>
+								);
+							})
+						}
+					</section>
+					<Picture
+						alt={recipe.name}
+						class="h-auto w-64 max-w-full"
+						fallbackFormat="webp"
+						formats={["avif"]}
+						pictureAttributes={{ class: "contents" }}
+						priority
+						sizes="256px"
+						src={recipe.image}
+						style={`view-transition-name:recipe-${recipe.slug}`}
+						widths={imageWidths(recipe.image, 256)}
+					/>
+				</div>
+				<ol class="my-12 space-y-4 pl-8 text-xl">
+					{
+						recipe.steps.map((text, index) => (
+							<li class="flex gap-4">
+								<span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-500 font-bold text-white">
+									{index + 1}
+								</span>
+								<span>{text}</span>
+							</li>
+						))
+					}
+				</ol>
+			</main>
+		</div>
+	</div>
+	<script>
+		import { formatAmount, type Kind, type Locale } from "@/lib/amounts";
+
+		const root = document.querySelector<HTMLElement>("[data-recipe]");
+		if (root) {
+			const locale = document.documentElement.lang as Locale;
+			const base = Number(root.dataset.servings);
+			const step = Number(root.dataset.step);
+			const output = root.querySelector("output");
+			const buttons = root.querySelectorAll<HTMLButtonElement>("[data-change]");
+			const items = root.querySelectorAll<HTMLElement>("[data-base]");
+			let servings = base;
+
+			for (const button of buttons)
+				button.addEventListener("click", () => {
+					servings = Math.max(
+						step,
+						servings + step * Number(button.dataset.change),
+					);
+					if (output) output.textContent = String(servings);
+					if (buttons[0]) buttons[0].disabled = servings <= step;
+
+					for (const item of items) {
+						const { kind, label, plural } = item.dataset;
+						const amount = (Number(item.dataset.base) / base) * servings;
+						const [strong, name] = [item.children[1], item.children[2]];
+						if (strong)
+							strong.textContent = formatAmount(amount, kind as Kind, locale);
+						if (name && label && plural && kind === "count")
+							name.textContent = amount > 1 ? plural : label;
+					}
+				});
+		}
+	</script>
+</Layout>
