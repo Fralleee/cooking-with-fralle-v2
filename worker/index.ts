@@ -27,6 +27,8 @@ export function pickLocale(request: Request): string {
 				quality: Number(quality.replace("q=", "")) || 0,
 			};
 		})
+		// q=0 means "not this language".
+		.filter(({ quality }) => quality > 0)
 		.sort((a, b) => b.quality - a.quality);
 
 	return (

@@ -32,6 +32,13 @@ test("falls back to English", () => {
 	);
 });
 
+test("skips languages marked q=0", () => {
+	assert.equal(
+		pickLocale(request({ "accept-language": "de;q=1,sv;q=0" })),
+		"en",
+	);
+});
+
 test("a chosen language wins over the browser language", () => {
 	const headers = { "accept-language": "sv-SE", cookie: "a=b; locale=en" };
 	assert.equal(pickLocale(request(headers)), "en");
