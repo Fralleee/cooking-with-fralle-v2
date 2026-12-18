@@ -15,9 +15,6 @@ groups:
       - ingredient: milk
         amount: 4
         unit: dl
-      - ingredient: butter
-        amount: 2
-        unit: tbsp
       - ingredient: sugar
         amount: 2
         unit: tbsp
