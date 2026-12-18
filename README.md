@@ -12,7 +12,7 @@ Your go-to recipe app for all your favorite dishes. Adjust the servings on the f
 
 ## How it works
 
-- **A static site.** [Astro](https://astro.build/) turns the recipes into plain HTML at build time. A recipe page is one small HTML file with its CSS inlined and about 2 kB of JavaScript for the servings buttons. There is no database and no server.
+- **A static site.** [Astro](https://astro.build/) turns the recipes into plain HTML at build time. A recipe page is one small HTML file with its CSS inlined and about 2 kB of JavaScript for the servings buttons. There is no database, and the only server-side code is a small Worker that sends `/` to the visitor's language.
 - **Recipes are files.** Every recipe is a YAML file in [src/content/recipes](src/content/recipes), with its image in [src/content/recipes/images](src/content/recipes/images). Every ingredient is written once, in both languages, in [src/content/ingredients](src/content/ingredients).
 - **An admin for your phone.** [`/admin/`](https://cooking.fralle.net/admin/) is [Sveltia CMS](https://sveltiacms.app/). It edits the same files and saves each change as a commit to this repository.
 - **Every commit deploys.** Cloudflare builds and publishes the site when `main` changes, so an edit in the admin is live about a minute later.
