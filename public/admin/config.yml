@@ -69,6 +69,9 @@ collections:
         label: Image
         widget: image
         choose_url: false
+        # Raster formats only: they are converted to WebP on upload, and the
+        # site build reads these (src/lib/recipes.ts). SVG would break it.
+        accept: image/avif,image/gif,image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif
         hint: Looks best with a transparent background, like the other recipes.
       - name: color
         label: Background color
