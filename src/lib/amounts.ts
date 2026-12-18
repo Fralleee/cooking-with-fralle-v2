@@ -64,10 +64,11 @@ export const formatAmount = (
 
 	if (kind === "count") return number(base, locale);
 
-	if (kind === "weight")
-		return base >= 1000
-			? unit(decimal(base / 1000, locale, 2), "kg")
-			: unit(base >= 1 ? String(Math.round(base)) : decimal(base, locale), "g");
+	if (kind === "weight") {
+		if (base >= 1000) return unit(decimal(base / 1000, locale, 2), "kg");
+		if (base >= 1) return unit(String(Math.round(base)), "g");
+		return unit(decimal(base, locale), "g");
+	}
 
 	if (kind === "drink")
 		return base >= 15
